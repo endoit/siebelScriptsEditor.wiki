@@ -1,1 +1,1 @@
-Welcome to the siebelScriptsEditor wiki!
+Welcome to the Siebel Script Editor wiki!
