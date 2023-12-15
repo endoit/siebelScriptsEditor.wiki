@@ -1,1 +1,1 @@
-Welcome to the Siebel Script Editor wiki!
+Welcome to the Siebel Script And Web Template Editor wiki!
