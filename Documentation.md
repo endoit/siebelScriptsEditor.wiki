@@ -19,19 +19,19 @@ Extension 'siebelscriptandwebtempeditor-<VERSION_NUMBER>.vsix' was successfully 
 
 Start VS Code (or if it was already running, restart it). A new icon will appear in the left sidebar to access the extension's UI:
 
-![icon](features/documentation/icon.PNG)
+![icon](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/icon.PNG)
 
 # 2. Usage
 
 **IMPORTANT**: Make sure to open a folder before using the extension. It downloads scripts and other datafiles needed for its operation into this folder. You can name this folder any way you want (in the example below it's named `siebelvscodeworkspace`):
 
-![wsfolder](features/documentation/ws.png)
+![wsfolder](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/ws.png)
 
 ## 2.1. Configuration
 
 After clicking on the extension's icon and you do not have any connections configured yet, the settings for the extension will open:
 
-![settings](features/documentation/settings.PNG)
+![settings](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings.PNG)
 
 Currently there are four settings for the extension:
 - __REST Endpoint Configurations__: used for communicating with the Siebel REST API. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
@@ -80,23 +80,23 @@ ConnectionName:Workspace1,Workspace2,Workspace3
 
 For example, if the REST Endpoint configuration is `DEV/SADMIN/SECRET@https://dev.testserver.local:443/siebel/v1.0`, and the name of the workspaces which are desired to use are `dev_sadmin_test_ws` and `dev_sadmin_other_test_ws`, then the Workspaces setting string should be `DEV:dev_sadmin_test_ws,dev_sadmin_other_test_ws`. For each connection, only one Workspaces setting should be given.
 
-![conf](features/documentation/conf.PNG)
+![conf](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/conf.PNG)
 
 Use the **Add Item** button to add a REST Endpoint Connection configuration, and add one workspace for that connection with **Add Item** on the Workspaces setting. When done, click the **Test connection** button in the extension's **SELECT DATASOURCE** panel:
 
-![testcon](features/documentation/testcon.PNG)
+![testcon](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/testcon.PNG)
 
 If the connection was established, the following message appears in the bottom right corner:
 
-![conok](features/documentation/conok.PNG)
+![conok](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/conok.PNG)
 
 If the connection was unsuccessful, an error message will appear instead:
 
-![connotok](features/documentation/connotok.PNG)
+![connotok](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/connotok.PNG)
 
 A successful connection enables the **Reload** button.
 
-![conreload](features/documentation/conreload.PNG)
+![conreload](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/conreload.PNG)
 
 Add further connection configurations and workspaces when necessary. Finally, click **Reload** to restart the extension. It will then read the connections and you can start working with the Siebel objects.
 
@@ -112,7 +112,7 @@ This feature needs an integration object imported into Siebel, which can be foun
 
 Once a REST Endpoint connection and workspace is configured, the user interface of the extension becomes visible. The UI consists of six different panels, the uppermost is used for selecting the datasource:
 
-![selectds](features/documentation/selectds.PNG)
+![selectds](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/selectds.PNG)
 
 The other five panels display the list of Siebel objects (Business Services, Business Components, Applets, Applications and Web Templates) and for the first four, their respective server scripts.
 
@@ -120,7 +120,7 @@ To get the list of objects, select the connection, the workspace and the desired
 
 > Wildcard character `*` can be used in the search bar
 
-![fullui](features/documentation/fullui.PNG)
+![fullui](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/fullui.PNG)
 
 Other buttons:
 - __Set as default__ saves the current connection and workspace the default, the extension will set these values on next startup or reload.
@@ -131,7 +131,7 @@ Other buttons:
 
 Click on an object and a dialog opens in the bottom right corner with three buttons:
 
-![getscrpopup](features/documentation/getscrpopup.PNG)
+![getscrpopup](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/getscrpopup.PNG)
 
 - __Yes__ gets and downloads all server scripts for the object.
 - __Only method names__ gets only the method names. Methods can be downloaded individually by clicking on their names.
@@ -145,21 +145,21 @@ ConnectionName\WorkspaceName\ObjectType\ObjectName\MethodName.js
 
 Refer to the [folder structure chapter](#3-folder-structure) for complete folder layout reference.
 
-![getscripts](features/documentation/getscripts.PNG)
+![getscripts](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/getscripts.PNG)
 
 A checkmark is displayed in front of each object if there is at least one downloaded method. Checkmarks in front of method names indicate which methods are downloaded into the workspace folder:
 
-![checkmark](features/documentation/checkmark.PNG)
+![checkmark](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/checkmark.PNG)
 
 The scripts are saved as javascript files with `.js` extension, and an `info.json` file is created for each object to store the connection, workspace, siebel object and scripts names. For the individual scripts, the last update from and last push to Siebel timestamp is also stored in `info.json`:
 
-![infojson](features/documentation/infojson.PNG)
+![infojson](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/infojson.PNG)
 
 ## 2.2.2. Getting web templates from Siebel
 
 Click on a web template and a dialog opens in the bottom right corner with two buttons:
 
-![getwtpopup](features/documentation/getwtpopup.PNG)
+![getwtpopup](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/getwtpopup.PNG)
 
 - __Yes__ gets and downloads the web template definition.
 - __No__ closes the dialog.
@@ -172,50 +172,50 @@ ConnectionName\WorkspaceName\webtemp\WebTemplateName.html
 
 Refer to the [folder structure chapter](#3-folder-structure) for complete folder layout reference.
 
-![getwts](features/documentation/getwts.PNG)
+![getwts](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/getwts.PNG)
 
 A checkmark is displayed in front of each web template if it is downloaded.
 
 The web template definitions are saved as html files with `.html` extension, and an `info.json` file is created to store the connection name, workspace name and web template names. For the individual web templates, the last update from and last push to Siebel timestamp is also stored in `info.json`:
 
-![infojsonwt](features/documentation/infojsonwt.PNG)
+![infojsonwt](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/infojsonwt.PNG)
 
 ## 2.2.3. Refreshing (pulling) and updating (pushing) scripts/web templates
 
 Two command buttons are shown in top right corner of the VS Code editor. The downward pointing arrow downloads (pulls) the script being edited from Siebel, while the upward pointing arrow uploads (pushes) it to Siebel:
 
-![pushpullbutton](features/documentation/pushpullbutton.PNG)
+![pushpullbutton](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/pushpullbutton.PNG)
 
 Both actions must be confirmed in the dialog displayed in the bottom right corner:
 
-![pull](features/documentation/pull.PNG)
+![pull](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/pull.PNG)
 
-![push](features/documentation/push.PNG)
+![push](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/push.PNG)
 
 The following message is displayed after a successful push:
 
-![pushsucc](features/documentation/pushsucc.PNG)
+![pushsucc](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/pushsucc.PNG)
 
 `info.json` is also updated:
 
-![infoup](features/documentation/infoup.PNG)
+![infoup](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/infoup.PNG)
 
 For server scripts, if the script is not found `info.json`, the extension will give the option to create the script as a new method for the Siebel object:
 
-![newmethod](features/documentation/newmethod.PNG)
+![newmethod](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/newmethod.PNG)
 
 > The name of the file should be the same as the function name:
-![newmethodname](features/documentation/newmethodname.PNG)
+![newmethodname](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/newmethodname.PNG)
 
 Possible errors when pushing scripts/web templates to the database:
 
-![perr1](features/documentation/perr1.PNG)
+![perr1](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/perr1.PNG)
 
-![perr2](features/documentation/perr2.PNG)
+![perr2](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/perr2.PNG)
 
-![perr3](features/documentation/perr3.PNG)
+![perr3](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/perr3.PNG)
 
-![perr4](features/documentation/perr4.PNG)
+![perr4](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/perr4.PNG)
 
 # 3. Autocompletion and semantic checking
 
@@ -224,7 +224,7 @@ Files index.d.ts and jsconfig.json will be created in the Siebel VSCode workspac
 For the best experience, ensure the following setting is set to true in the Visual Studio Code preferences:
 - JavaScript > Suggest > Complete Function Calls
 
-![autocomplete](features/snippetgif.gif)
+![autocomplete](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/snippetgif.gif)
 
 # 4. Folder structure
 
