@@ -143,7 +143,7 @@ Scripts are downloaded into the first VSCode workspace folder (only one should b
 ConnectionName\WorkspaceName\ObjectType\ObjectName\MethodName.js
 ```
 
-Refer to the [folder structure chapter](#3-folder-structure) for complete folder layout reference.
+Refer to the [folder structure chapter](#4-folder-structure) for complete folder layout reference.
 
 ![getscripts](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/getscripts.PNG)
 
@@ -170,7 +170,7 @@ Scripts are downloaded into the first VSCode workspace folder (only one should b
 ConnectionName\WorkspaceName\webtemp\WebTemplateName.html
 ```
 
-Refer to the [folder structure chapter](#3-folder-structure) for complete folder layout reference.
+Refer to the [folder structure chapter](#4-folder-structure) for complete folder layout reference.
 
 ![getwts](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/getwts.PNG)
 
@@ -224,7 +224,7 @@ Files index.d.ts and jsconfig.json will be created in the Siebel VSCode workspac
 For the best experience, ensure the following setting is set to true in the Visual Studio Code preferences:
 - JavaScript > Suggest > Complete Function Calls
 
-![autocomplete](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/snippetgif.gif)
+![autocomplete](https://github.com/endoit/siebelScriptsEditor/blob/main/features/snippetgif.gif)
 
 # 4. Folder structure
 
