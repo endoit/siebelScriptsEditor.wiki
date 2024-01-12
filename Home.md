@@ -33,7 +33,7 @@ After clicking on the extension's icon and you do not have any connections confi
 
 ![settings](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings.PNG)
 
-Currently there are four settings for the extension:
+Currently there are seven settings for the extension:
 - __REST Endpoint Configurations__: used for communicating with the Siebel REST API. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
 - __Workspaces__: the different workspaces used for the different connections. See [Configuring workspaces for connections](#212-configuring-workspaces-for-connections).
 - __Default Connection__: the default connection and workspace to use on startup. Normally it should be set using the __Set as default__ button on the extension's UI.
@@ -126,6 +126,8 @@ Other buttons:
 - __Set as default__ saves the current connection and workspace the default, the extension will set these values on next startup or reload.
 - __Open settings__ opens the Siebel Script Editor extension's settings.
 - __Reload__ reloads the extension.
+
+### 2.1.4. Other settings
 
 ### 2.2.1. Getting server scripts from Siebel
 
