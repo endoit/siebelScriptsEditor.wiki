@@ -44,7 +44,7 @@ Currently there are seven settings for the extension:
   - None - always ask: always asks how to fetch (default).
   - Only method names: fetches only the method names of the Siebel object.
   - All scripts: always downloads all scripts of the Siebel object. WARNING: this overwrites files which are already downloaded!
-- __Single File Auto Download__: if this setting is true (default is false), scripts and web templates will download when clicking on one on the tree view, without asking for permission. WARNING: this overwrites files which are already downloaded!
+- __Single File Auto Download__: if this setting is true (default is false), scripts and web templates will be downloaded when clicking on one in the tree view, without asking for permission. WARNING: this overwrites files which are already downloaded!
 - __Local File Extension__: The default file extension for the downloaded server scripts, .js (default) or .ts.
 
 ### 2.1.1. Configuring Siebel REST API connections
@@ -159,7 +159,7 @@ A checkmark is displayed in front of each object if there is at least one downlo
 
 ![checkmark](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/checkmark.PNG)
 
-The scripts are saved as javascript files with `.js` extension, and an `info.json` file is created for each object to store the connection, workspace, siebel object and scripts names. For the individual scripts, the last update from and last push to Siebel timestamp is also stored in `info.json`:
+The scripts are saved as javascript files with `.js` or `.ts` extension, and an `info.json` file is created for each object to store the connection, workspace, siebel object and scripts names. For the individual scripts, the last update from and last push to Siebel timestamp is also stored in `info.json`:
 
 ![infojson](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/infojson.PNG)
 
@@ -216,8 +216,6 @@ For server scripts, if the script is not found `info.json`, the extension will g
 ![newmethodname](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/newmethodname.PNG)
 
 Possible errors when pushing scripts/web templates to the database:
-
-![perr1](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/perr1.PNG)
 
 ![perr2](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/perr2.PNG)
 
