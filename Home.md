@@ -32,12 +32,20 @@ Start VS Code (or if it was already running, restart it). A new icon will appear
 After clicking on the extension's icon and you do not have any connections configured yet, the settings for the extension will open:
 
 ![settings](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings.PNG)
+![settings1](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings_ext_1.PNG)
+![settings2](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings_ext_2.PNG)
 
 Currently there are seven settings for the extension:
 - __REST Endpoint Configurations__: used for communicating with the Siebel REST API. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
 - __Workspaces__: the different workspaces used for the different connections. See [Configuring workspaces for connections](#212-configuring-workspaces-for-connections).
 - __Default Connection__: the default connection and workspace to use on startup. Normally it should be set using the __Set as default__ button on the extension's UI.
 - __Get Workspaces From REST__: if this checkbox is set to true, the workspaces for the connections will be fetched from the Siebel REST API, without manually writing the Workspaces setting. In order for this feature to work, an integration object has to be imported into Siebel. See [Getting workspace data from REST](#213-getting-workspace-data-from-rest) for more details.
+- __Default Script Fetching__: default method for fetching server scripts in the tree views when clicking on a Siebel object: 
+  - None - always ask: always asks how to fetch (default).
+  - Only method names: fetches only the method names of the Siebel object.
+  - All scripts: always downloads all scripts of the Siebel object. WARNING: this overwrites files which are already downloaded!
+- __Single File Auto Download__: if this setting is true (default is false), scripts and web templates will download when clicking on one on the tree view, without asking for permission. WARNING: this overwrites files which are already downloaded!
+- __Local File Extension__: The default file extension for the downloaded server scripts, .js (default) or .ts.
 
 ### 2.1.1. Configuring Siebel REST API connections
 
@@ -126,8 +134,6 @@ Other buttons:
 - __Set as default__ saves the current connection and workspace the default, the extension will set these values on next startup or reload.
 - __Open settings__ opens the Siebel Script Editor extension's settings.
 - __Reload__ reloads the extension.
-
-### 2.1.4. Other settings
 
 ### 2.2.1. Getting server scripts from Siebel
 
