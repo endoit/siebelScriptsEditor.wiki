@@ -35,93 +35,57 @@ After clicking on the extension's icon and you do not have any connections confi
 ![settings1](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings_ext_1.PNG)
 ![settings2](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings_ext_2.PNG)
 
-Currently there are seven settings for the extension:
-- __Connections__: Do not modifiy in this in the settings.json, use the dedicatecate GUIs with the Create/Edit Connections buttons on the Datasource panel. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
-- __REST Endpoint Configurations__: used for communicating with the Siebel REST API. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
-- __Workspaces__: the different workspaces used for the different connections. See [Configuring workspaces for connections](#212-configuring-workspaces-for-connections).
-- __Default Connection__: the default connection and workspace to use on startup. Normally it should be set using the __Set as default__ button on the extension's UI.
-- __Get Workspaces From REST__: if this checkbox is set to true, the workspaces for the connections will be fetched from the Siebel REST API, without manually writing the Workspaces setting. In order for this feature to work, an integration object has to be imported into Siebel. See [Getting workspace data from REST](#213-getting-workspace-data-from-rest) for more details.
+Currently there are six settings for the extension:
+- __Connections__: do not modifiy this in the settings.json, use the dedicated GUIs with the Create/Edit Connections buttons on the Datasource panel. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
+- __Default Connection__: do not modify here, set using the __Default Connection__ checkbox on the dedicated Edit Connection GUI.
 - __Default Script Fetching__: default method for fetching server scripts in the tree views when clicking on a Siebel object: 
   - None - always ask: always asks how to fetch (default).
   - Only method names: fetches only the method names of the Siebel object.
-  - All scripts: always downloads all scripts of the Siebel object. WARNING: this overwrites files which are already downloaded!
-- __Single File Auto Download__: if this setting is true (default is false), scripts and web templates will be downloaded when clicking on one in the tree view, without asking for permission. WARNING: this overwrites files which are already downloaded!
-- __Local File Extension__: The default file extension for the downloaded server scripts, .js (default) or .ts.
+  - All scripts: always downloads all scripts of the Siebel object. Already downloaded files will be overwritten!
+- __Single File Auto Download__: if this setting is true (default is false), scripts and web templates will be downloaded when clicking on one in the tree view, without asking for permission. Already downloaded files will be overwritten!
+- __Local File Extension__: The default file extension for the downloaded server scripts, .js (default) or .ts., if you use explicit types in your eScript scripts, .ts is recommended, else error will be shown for using types in a .js file.
+- __Max Page Size__: Number of records to fetch from the Siebel REST API. Can not be greater than the value of the MaximumPageSize parameter of the component EAI Object Manager (default is 100), otherwise Siebel will respond with an error.
 
 ### 2.1.1. Configuring Siebel REST API connections
 
-To use the extension, at least one REST Endpoint Connection must be configured in the **REST Endpoint Configurations** setting, and a workspace for that as well. The connection is represented by a string of the following format:
-
-```
-ConnectionName/SiebelUsername/SiebelPassword@SiebelRestEndpoint
-```
+To use the extension, at least one REST Endpoint Connection must be configured. Click on the __New Connection__ button ICON in the Datasource panel. 
 
 Where:
-- `ConnectionName` is a unique name to identify the connection. It is the name displayed in the extension's UI when selecting the connection, and this name is used to identify the workspaces which belong to this connection. Use something that identifies the connection for you easily, such as SANDBOX, DEV, INT, etc.
-- `SiebelUsername` is the username used to access the Siebel with basic authentication.
-- `SiebelPassword` is the password used to access the Siebel with basic authentication with `SiebelUsername`.
-- `SiebelRestEndpoint` defines access to the Siebel REST API in the following format:
+- `Connection Name` is a unique name to identify the connection. It is the name displayed in the extension's UI when selecting the connection. Use something that identifies the connection for you easily, such as SANDBOX, DEV, INT, etc.
+- `Siebel REST API Base URI` defines access to the Siebel REST API in the following format: _`https://Server Name:Port/siebel/v1.0`_, where:
+  -  `Server Name` is the URL of the Siebel server.
+  -  `Port` is the HTTP port where the Siebel listens for connections.
+  - e.g. if the Siebel Server URL is _`https://dev.testserver.local`_, and the port is `443`, then it shall be _`https://dev.testserver.local:443/siebel/v1.0`_
+- `Username` is the username used to access the Siebel with basic authentication.
+- `Password` is the password used to access the Siebel with basic authentication with `Username`.
 
-```
-https://Server Name:Port/siebel/v1.0
-```
 
-Where:
-- `Server Name` is the URL of the Siebel server.
-- `Port` is the HTTP port where the Siebel listens for connections.
 
-For example, if the Siebel Server URL is https://dev.testserver.local and the port is 443, then `SiebelRestEndpoint` shall be `https://dev.testserver.local:443/siebel/v1.0`
+Use the **Test Connection** button to test if the connection is working, an information message will be shown, or error message if something is not working. Then save with **Save Connection** button, then the panel changes to the Edit Connection GUI, and more settings will appear:
 
-> Assuming the Siebel User is SADMIN, it's password is SECRET, the complete REST Endpoint Configuration connection string is `DEV/SADMIN/SECRET@https://dev.testserver.local:443/siebel/v1.0`. The extension will display this connection as `DEV` in the connection dropdown.
+- __Workspaces__: You workspces will be listed here, to add a new fill in its name in the input, then press the Enter key or click __Add__ button. The workspaces have two buttons, the __Set As Default__ will set them to teh default workspace for a connection, the __Delete__ will remove the workspace. For the default connection, the Set As Default button will be inactive and it text content will be Default. Changes in the __Workspaces__ setting are immediately reflected. 
+- __Get Workspaces From REST__: if this checkbox is set to true, the workspaces for the connections will be fetched from the Siebel REST API, without manually adding workspaces in the __Workspaces__ setting. In order for this feature to work, This feature needs an integration object imported into Siebel, which can be found in the GitHub repository, under the name [BaseWorkspaceIOB.sif](https://github.com/endoit/siebelScriptsEditor/blob/main/BaseWorkspaceIOB.sif). This integration object makes it possible to get information about workspaces (name, status and who created it) using the Siebel REST API. Then the workspace, into which the integration object was imported should be merged into the MAIN workspace. When using this option, only the workspaces created by the given username and having Checkpointed or Edit-In-Progress statuses will be available. By setting this true, the extensions will tests and responds if the given Siebel connection is eligible for this option
+- __Default Connection__: sets the connection to which the extension will default.
 
 You can provide multiple connections, which is useful if you have access to different environments/clients/etc.
 
-### 2.1.2. Configuring workspaces for connections
+When changing any setting from the GUI, the __Save Connection__ button have to be used to save the changes, except for the __Workspaces__ setting. The __Delete Connection__ button will remove the connection after a prompt.
 
-In the **Workspaces** setting, the workspaces should be given in the following format:
-
+> If there are no valid certificate install for the given Siebel connection, the REST API calls will result in the following error: Error using the Siebel REST API: self signed certificate in certificate chain. The recommended solution is to get and install a valid certificate for the given Siebel endpoint, other possibility is to set the following enviroment variable, __WARNING: THIS IS HIGHLY DISCOURAGED FOR SECURITY REASONS__: 
 ```
-ConnectionName:Workspace1,Workspace2,Workspace3
+NODE_TLS_REJECT_UNAUTHORIZED = 0
 ```
-
-- ConncectionName is the name of the REST Endpoint Configuration, to which the workspaces belong.
-- WorkspaceX are the name of the workspaces to use, multiple can be given, one is mandatory, separated by commas.
-
-For example, if the REST Endpoint configuration is `DEV/SADMIN/SECRET@https://dev.testserver.local:443/siebel/v1.0`, and the name of the workspaces which are desired to use are `dev_sadmin_test_ws` and `dev_sadmin_other_test_ws`, then the Workspaces setting string should be `DEV:dev_sadmin_test_ws,dev_sadmin_other_test_ws`. For each connection, only one Workspaces setting should be given.
-
-![conf](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/conf.PNG)
-
-Use the **Add Item** button to add a REST Endpoint Connection configuration, and add one workspace for that connection with **Add Item** on the Workspaces setting. When done, click the **Test connection** button in the extension's **SELECT DATASOURCE** panel:
-
-![testcon](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/testcon.PNG)
-
-If the connection was established, the following message appears in the bottom right corner:
-
-![conok](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/conok.PNG)
-
-If the connection was unsuccessful, an error message will appear instead:
-
-![connotok](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/connotok.PNG)
-
-A successful connection enables the **Reload** button.
-
-![conreload](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/conreload.PNG)
-
-Add further connection configurations and workspaces when necessary. Finally, click **Reload** to restart the extension. It will then read the connections and you can start working with the Siebel objects.
-
-In the future, when changing any setting, the extension should be reloaded with the **Reload** button.
-
-> Alternatively, you can also restart VS Code.
-
-### 2.1.3. Getting workspace data from REST
-
-This feature needs an integration object imported into Siebel, which can be found in the GitHub repository, under the name [BaseWorkspaceIOB.sif](https://github.com/endoit/siebelScriptsEditor/blob/main/BaseWorkspaceIOB.sif). This integration object makes it possible to get information about workspaces (name, status and who created it) using the Siebel REST API. Then the workspace, into which the integration object was imported should be merged into the MAIN workspace. The extension will try all your listed REST endpoints, and if it is not possible to get workspace data for a given connection, that one will not show up in the connections list. When using this option, only the workspaces created by the given username and having Checkpointed or Edit-In-Progress statuses will be available.
 
 ## 2.2. User interface
 
 Once a REST Endpoint connection and workspace is configured, the user interface of the extension becomes visible. The UI consists of six different panels, the uppermost is used for selecting the datasource:
 
 ![selectds](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/selectds.PNG)
+
+This panel has three buttons in its title bar:
+- __New Connection__: opens the New Connection GUI to create a new connection.
+- __Edit Connection__: opens the Edit Connection GUI to edit the selected connection, if there are no connections, it will open the New Connection GUI.
+- __Open Settings__: opens the Siebel Script Editor extension's settings.
 
 The other five panels display the list of Siebel objects (Business Services, Business Components, Applets, Applications and Web Templates) and for the first four, their respective server scripts.
 
@@ -131,10 +95,6 @@ To get the list of objects, select the connection, the workspace and the desired
 
 ![fullui](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/fullui.PNG)
 
-Other buttons:
-- __Set as default__ saves the current connection and workspace the default, the extension will set these values on next startup or reload.
-- __Open settings__ opens the Siebel Script Editor extension's settings.
-- __Reload__ reloads the extension.
 
 ### 2.2.1. Getting server scripts from Siebel
 
@@ -213,7 +173,7 @@ For server scripts, if the script is not found `info.json`, the extension will g
 
 ![newmethod](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/newmethod.PNG)
 
-> The name of the file should be the same as the function name:
+> The name of the file should be the same as the function name, else an error will be thrown by the extension:
 ![newmethodname](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/newmethodname.PNG)
 
 Possible errors when pushing scripts/web templates to the database:
