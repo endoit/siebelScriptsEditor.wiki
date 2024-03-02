@@ -36,6 +36,7 @@ After clicking on the extension's icon and you do not have any connections confi
 ![settings2](https://github.com/endoit/siebelScriptsEditor/blob/main/features/documentation/settings_ext_2.PNG)
 
 Currently there are seven settings for the extension:
+- __Connections__: Do not modifiy in this in the settings.json, use the dedicatecate GUIs with the Create/Edit Connections buttons on the Datasource panel. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
 - __REST Endpoint Configurations__: used for communicating with the Siebel REST API. See [Configuring Siebel REST API connections](#211-configuring-siebel-rest-api-connections).
 - __Workspaces__: the different workspaces used for the different connections. See [Configuring workspaces for connections](#212-configuring-workspaces-for-connections).
 - __Default Connection__: the default connection and workspace to use on startup. Normally it should be set using the __Set as default__ button on the extension's UI.
