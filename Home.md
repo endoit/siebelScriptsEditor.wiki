@@ -145,14 +145,14 @@ Refer to the [folder structure chapter](#4-folder-structure) for complete folder
 
 ### 2.3.3. Pulling, pushing and comparing scripts/web templates
 
-Three command buttons are shown in top right corner of the VS Code editor when eligible files are open. The downward pointing chevrons pull the object being edited from Siebel, while the upward pointing ones push it to Siebel, and the rectangle with the two-way arrow compares the downloaded object with the one stored in Siebel. Pull and push must be confirmed by dialog box displayed in the bottom right corner.
+Three command buttons are shown in top right corner of the VS Code editor when eligible files are open. The downward pointing chevrons pull the object being edited from Siebel, while the upward pointing ones push it to Siebel, and the rectangle with the two-way arrow compares the downloaded object with the ones stored in different Siebel workspaces. Pull and push must be confirmed by dialog box displayed in the bottom right corner.
 
 ![pushpullbutton](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/pushpullcomparebutton.png)
 
 
 - __Pull__: the current file is overwritten from Siebel. 
 - __Push__: the object is overwritten in Siebel and a success message is displayed. 
-- __Compare__: a difference editor is opened, with the object from Siebel on the left side and the one on disk on the right, changes can be reverted in the downloaded one:
+- __Compare__: shows a workspace selection at the top of the screen, then after selecting a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
 
 ![compare](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/compare.png)
 
