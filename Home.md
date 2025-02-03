@@ -151,7 +151,7 @@ Three command buttons are shown in top right corner of the VS Code editor when e
 
 
 - __Pull__: the current file is overwritten from Siebel. 
-- __Push__: the object is overwritten in Siebel and a success message is displayed. 
+- __Push__: the object is overwritten in Siebel and a success message is displayed. Pushing is only allowed into workspaces created by the given username in the connection!
 - __Compare__: shows a workspace selection at the top of the screen, then after selecting a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
 
 ![compare](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/compare.png)
