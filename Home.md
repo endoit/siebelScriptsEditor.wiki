@@ -48,12 +48,26 @@ Use the __Test Connection__ button to test if the connection is working, an info
 
 ![settings](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/editconnection.png)
 
-- __Workspaces__: You workspaces are listed here, to add a new, fill in its name in the input field, then press Enter or click __Add__. The workspaces have two buttons near them, __Set As Default__ sets them to the default workspace for the connection, and for the default workspace, it is inactive and its text content is __Default__ instead, while __Delete__ removes them. Changes in the __Workspaces__ setting are immediately reflected.
-- __Get Workspaces From The Siebel REST API__: if this checkbox is set to true, the workspaces for the connection are fetched from the Siebel REST API, without manually adding workspaces in the __Workspaces__ setting. Only workspaces belonging to the given username and having status either Created, Checkpointed or Edit-In-Progress are available. The extension tests if the connection is eligible for this option, since the Base Workspace integration object, which enables to get information about workspaces (name, status and who created it) through the Siebel REST API is required to be present in Siebel. To use this option, do the following:
-  - Download the Base Workspace integration object from the GitHub repository: [BaseWorkspaceIOB.sif](https://github.com/endoit/siebelScriptsEditor/blob/main/BaseWorkspaceIOB.sif).
-  - Import the integration object into a workspace in Siebel.
-  - Merge the workspace into the MAIN workspace.
+- __Workspaces__: You workspaces are listed here, to add a new, fill in its name in the input field, then press Enter or click __Add__. The workspaces have two buttons near them, __Set As Default__ sets them to the default workspace for the connection, and for the default workspace, it is inactive and its text content is __Default__ instead, while __Delete__ removes them. Changes in the __Workspaces__ setting are immediately reflected. The MAIN workspace is present by default, and cannot be removed. If the entered workspace name contains invalid characters or is already on the list, the __Add__ button is inactive.
 - __Default Connection__: sets the connection to which the extension defaults.
+- __Get Workspaces From The Siebel REST API__: if this checkbox is set to true, the workspaces for the connection are fetched from the Siebel REST API, without manually adding workspaces in the __Workspaces__ setting. Only workspaces belonging to the given username and having status either Created, Checkpointed or Edit-In-Progress are available. The extension tests if the connection is eligible, and unchecks the setting if not. There are two possiblities to use this option:
+
+  __Recommended__ (fast and compatible with all Siebel versions):
+  -  Download the Base Workspace integration object from the GitHub repository: [BaseWorkspaceIOB.sif](https://github.com/endoit/siebelScriptsEditor/blob/main/BaseWorkspaceIOB.sif), which enables to get information about workspaces (name, status and who created it) through REST.
+  - Import the integration object into a workspace in Siebel.
+  - Merge it into the workspace used by the EAI Object Manager (typically MAIN).
+
+  __Alternative__ (available from Siebel IP 23.5, but slower):
+
+  From IP 23.5 onward, you can use dynamic integration objects (no need to import the Base Workspace integration object), but this method may take a few seconds to retrieve workspace data
+  - Set the EnableDynamicIOInREST parameter of the EAI Object Manager to true.
+    ```
+    change param EnableDynamicIOInREST=true for comp EAIObjmgr_enu
+    ```
+  - In the Inbound REST API Access view, add a new record:
+    - Name: Workspace
+    - Integration Object: leave it empty (the Base Workspace integration object can be added later if imported into Siebel for better performance)
+    - Grant Access: Y
 
 You can edit any connection by selecting it from the Connection dropdown, then clicking on the __Edit Connection (pencil)__ button. Multiple connections can be provided, which is useful if you have access to different environments/clients/etc. When changing any setting from the GUI, the __Save Connection__ button has to be pressed to save the changes, except for the __Workspaces__ setting. The __Delete Connection__ button removes the connection after a confirmation dialog box.
 
@@ -96,13 +110,14 @@ The UI consists of six different panels, the uppermost is used for selecting the
 
 ![selectds](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/selectds.png)
 
-This panel has three buttons in its title bar:
+This panel has three or four buttons in its title bar:
 
+- __Refresh Workspaces (refresh)__: only shown when the __Get Workspaces From The Siebel REST API__ is true, synchronizes the workspaces with Siebel, which is useful if new workspaces were created, their status changed or a connection error occured
 - __New Connection (+)__: opens the New Connection GUI to create a new connection.
 - __Edit Connection (pencil)__: opens the Edit Connection GUI to edit the selected connection, if there are no connections, it opens the New Connection GUI as well.
-- __Open Settings (cogwheel)__: opens the Siebel Script Editor extension's settings.
+- __Open Settings (cogwheel)__: opens the settings of the Siebel Script And Web Template Editor extension.
 
-The other five panels display the list of Siebel objects (Business Services, Business Components, Applets, Applications and Web Templates) and for the first four, their respective server scripts.
+The other five panels display the list of Siebel objects (Business Services, Business Components, Applets, Applications and Web Templates) and for the first four, their respective server scripts, and they have __Collapse All__ button too, which collapses the opened scripts in the tree view. Individual panels can be hidden from the top __Views and More Actions menu__ (`...`) menu.
 
 To get Siebel server scripts or web templates, select a connection, a workspace and an object type. Start typing the name of sought object into the search field, wildcard character `*` can be used (is added automatically to the end of the search string). The matching results are shown in the corresponding panel:
 
@@ -151,8 +166,8 @@ Three command buttons are shown in top right corner of the VS Code editor when e
 
 
 - __Pull__: the current file is overwritten from Siebel. 
-- __Push__: the object is overwritten in Siebel and a success message is displayed. Pushing is only allowed into workspaces created by the given username in the connection!
-- __Compare__: shows a workspace selection at the top of the screen, then after selecting a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
+- __Push__: the object is overwritten in Siebel, and a success message is shown. Pushing is only allowed into workspaces created by the username specified in the connection; it is not permitted into the MAIN or integration workspaces (the button will be hidden in those cases).
+- __Compare__: shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
 
 ![compare](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/compare.png)
 
@@ -160,7 +175,7 @@ If anything goes astray, a message containing the error is displayed. When pushi
 
 New server scripts can be created by making new files in the appropriate folder with the same file name as the future function name, and having .js or .ts extension. Subsequently pushing them to Siebel create them as new server scripts of the Siebel object. This does not work for web templates, an error is thrown if they do not already exist in Siebel.
 
-Comparing creates a file named .compare in the Siebel VS Code workspace folder everytime, which stores the currently compared object from Siebel. 
+The object currently being compared from Siebel is saved in a separate file named compare with the same extension as the the file it is compared to, within the compare folder inside the Siebel VS Code workspace.
 
 # 3. Autocompletion and semantic checking
 
@@ -202,9 +217,12 @@ Visual Studio Code Workspace folder
 │   └── Other Workspace Name
 │       ...
 ├── Other Connection Name
-│    └── Another Workspace Name
+│   └── Another Workspace Name
 │        ...
+├── compare
+│   ├── compare.js
+│   ├── compare.ts
+│   └── compare.html
 ├── index.d.ts
-├── jsconfig.json
-└── .compare
+└── jsconfig.json
 ```
