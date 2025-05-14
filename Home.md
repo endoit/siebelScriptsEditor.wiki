@@ -119,7 +119,7 @@ This panel has three or four buttons in its title bar:
 
 The other five panels display the list of Siebel objects (Business Services, Business Components, Applets, Applications and Web Templates) and for the first four, their respective server scripts, and they have __Collapse All__ button too, which collapses the opened scripts in the tree view. Individual panels can be hidden from the top __Views and More Actions menu__ (`...`) menu.
 
-To get Siebel server scripts or web templates, select a connection, a workspace and an object type. Start typing the name of sought object into the search field, wildcard character `*` can be used (is added automatically to the end of the search string). The matching results are shown in the corresponding panel:
+To get Siebel server scripts or web templates, select a connection, a workspace and an object type. Start typing the name of sought object into the search field, wildcard character `*` can be used (is appended automatically to the end of the search string). The matching results are shown in the corresponding panel:
 
 ![fullui](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/fullui.png)
 
@@ -158,24 +158,19 @@ ConnectionName\WorkspaceName\webtemp\WebTemplateName.html
 Refer to the [folder structure chapter](#4-folder-structure) for complete folder layout reference.
 
 
-### 2.3.3. Pulling, pushing and comparing scripts/web templates
+### 2.3.3. Pulling, pushing, comparing and searching in scripts/web templates
 
-Three command buttons are shown in top right corner of the VS Code editor when eligible files are open. The downward pointing chevrons pull the object being edited from Siebel, while the upward pointing ones push it to Siebel, and the rectangle with the two-way arrow compares the downloaded object with the ones stored in different Siebel workspaces. Pull and push must be confirmed by dialog box displayed in the bottom right corner.
+The following action buttons are shown in top right corner of the VS Code editor when eligible files are open:
 
 ![pushpullbutton](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/pushpullcomparebutton.png)
 
-
-- __Pull__: the current file is overwritten from Siebel. 
-- __Push__: the object is overwritten in Siebel, and a success message is shown. Pushing is only allowed into workspaces created by the username specified in the connection; it is not permitted into the MAIN or integration workspaces (the button will be hidden in those cases).
-- __Compare__: shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
+- __Pull (downward pointing chevrons)__: after confirmation, pulls the current object from Siebel to overwrite the file. 
+- __Push (upward pointing chevrons)__: after confirmation, pushes the current object into Siebel to update it, and a success/error message is shown. If the file name differs from the contained function name, an error is thrown by the extension, only `(declarations)` is exempt from this check. New server scripts can be created by making new files in the appropriate folder with the same file name as the future function name, and having .js or .ts extension. Subsequently pushing them to Siebel create them as new server scripts of the Siebel object. This does not work for web templates, an error is thrown if they do not already exist in Siebel. Pushing is only allowed into workspaces created by the username specified in the connection; it is not permitted into the MAIN or integration workspaces (the button will be hidden in those cases).
+- __Compare (rectangle with the two-way arrow)__: compares the downloaded object with its versions in other Siebel workspaces. It shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
 
 ![compare](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/compare.png)
 
-If anything goes astray, a message containing the error is displayed. When pushing server scripts, if the file name differs from the contained function name, an error is thrown by the extension, only `(declarations)` is exempt from this check.
-
-New server scripts can be created by making new files in the appropriate folder with the same file name as the future function name, and having .js or .ts extension. Subsequently pushing them to Siebel create them as new server scripts of the Siebel object. This does not work for web templates, an error is thrown if they do not already exist in Siebel.
-
-The object currently being compared from Siebel is saved in a separate file named compare with the same extension as the the file it is compared to, within the compare folder inside the Siebel VS Code workspace.
+- __Pull missing and search in scripts (magnifying glass with the squiggly line)__: visible only for scripts, fetches all missing scripts for the current Siebel parent object, and searches in them for the selected text or word in the Search view.
 
 # 3. Autocompletion and semantic checking
 
