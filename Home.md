@@ -20,37 +20,29 @@ Extension 'siebelscriptandwebtempeditor-<VERSION_NUMBER>.vsix' was successfully 
 
 A new icon appears in the left sidebar to access the extension's UI:
 
-![icon](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/refs/heads/main/icon.png)
+![icon](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/extensionicon.png)
 
-# 2. Usage
+# 2. Configuration
 
-__IMPORTANT__: Make sure to open a folder before using the extension to store the downloaded scripts and web templates. You can name this folder any way you want (in the example below it's named `siebelvscodeworkspace`):
+To open the extension, click on its icon in the left sidebar. If no workspace folder is open in the Visual Studio Code, the extension prompts to open one. To use the extension, at least one Siebel Connection must be configured. Click on the __New Connection__ button in the Connection panel, and a dedicated GUI opens:
 
-![wsfolder](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/ws.png)
-
-## 2.1. Configuration
-
-To open the extension, click on its icon in the left sidebar. To use the extension, at least one Siebel Connection must be configured. Click on the __New Connection (+)__ button in the Datasource panel, and a dedicated GUI opens:
-
-![settings](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/newconnection.png)
+![settings](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/newconfig.png)
 
 Where:
 
-- `Connection Name` is a unique name to identify the connection. It is the name displayed in the extension's UI when selecting the connection. Use something that identifies the connection for you easily, such as SANDBOX, DEV, INT, etc. This cannot be changed later.
-- `Siebel REST API Base URI` defines access to the Siebel REST API in the following format: _`https://Server Name:Port/siebel/v1.0`_, where:
+- __Connection Name__: a unique name to identify the connection. It is the name displayed in the extension's UI when selecting the connection. Use something that identifies the connection for you easily, such as SANDBOX, USER1_DEV, USER2_DEV, etc. This cannot be changed later.
+- __Siebel REST API Base URI__: defines access to the Siebel REST API in the following format: _`https://Server Name:Port/siebel/v1.0`_, where:
   - `Server Name` is the URL of the Siebel server.
   - `Port` is the HTTP port where the Siebel listens for connections.
   - e.g. if the Siebel Server URL is _`https://dev.testserver.local`_, and the port is `443`, then it shall be _`https://dev.testserver.local:443/siebel/v1.0`_.
-- `Username` is the username used to access the Siebel with basic authentication.
-- `Password` is the password used to access the Siebel with basic authentication with `Username`.
+- __Username__: the Siebel username for basic authentication.
+- __Password__: the password for `Username`.
 
-Use the __Test Connection__ button to test if the connection is working, an information message is shown if it is ok, or an error message if something is amiss. Then save with the __Save Connection__ button, and the panel changes to the Edit Connection GUI, with three more settings appearing:
+Use the __Test Connection__ button to test if the connection is working, an information message is shown if it is ok, or an error message if something is amiss. Then save with the __Save Connection__ button.
 
-![settings](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/editconnection.png)
-
-- __Workspaces__: You workspaces are listed here, to add a new, fill in its name in the input field, then press Enter or click __Add__. The workspaces have two buttons near them, __Set As Default__ sets them to the default workspace for the connection, and for the default workspace, it is inactive and its text content is __Default__ instead, while __Delete__ removes them. Changes in the __Workspaces__ setting are immediately reflected. The MAIN workspace is present by default, and cannot be removed. If the entered workspace name contains invalid characters or is already on the list, the __Add__ button is inactive.
-- __Default Connection__: sets the connection to which the extension defaults.
-- __Get Workspaces From The Siebel REST API__: if this checkbox is set to true, the workspaces for the connection are fetched from the Siebel REST API, without manually adding workspaces in the __Workspaces__ setting. Only workspaces belonging to the given username and having status either Created, Checkpointed or Edit-In-Progress are available. The extension tests if the connection is eligible, and unchecks the setting if not. There are two possiblities to use this option:
+- __Script File Extension__: the file extension for the downloaded server scripts, .js (default) or .ts. If you use explicit types in your eScript scripts, .ts is recommended, else errors are shown for using types in a .js file.
+- __Maximum Page Size__: number of records to fetch from the Siebel REST API. Cannot be greater than the value of the MaximumPageSize parameter of the component EAI Object Manager (default is 100, in Siebel and in the extension as well), otherwise Siebel will respond with an error.
+- __Get Workspaces From The Siebel REST API__: if this checkbox is set to true, the workspaces for the connection are fetched from the Siebel REST API, without manually adding workspaces with the __New Workspace__ button on the Datasource panel. Only workspaces belonging to the given username and having status either Created, Checkpointed or Edit-In-Progress are available. The extension tests if the connection is eligible, and unchecks the setting if not. There are two possiblities to use this option:
 
   __Recommended__ (fast and compatible with all Siebel versions):
   -  Download the Base Workspace integration object from the GitHub repository: [BaseWorkspaceIOB.sif](https://github.com/endoit/siebelScriptsEditor/blob/main/BaseWorkspaceIOB.sif), which enables to get information about workspaces (name, status and who created it) through REST.
@@ -58,166 +50,126 @@ Use the __Test Connection__ button to test if the connection is working, an info
   - Merge it into the workspace used by the EAI Object Manager (typically MAIN).
 
   __Alternative__ (available from Siebel IP 23.5, but slower):
-
-  From IP 23.5 onward, you can use dynamic integration objects (no need to import the Base Workspace integration object), but this method may take a few seconds to retrieve workspace data
+  - From IP 23.5 onward, you can use dynamic integration objects (no need to import the Base Workspace integration object), but this method may take a few seconds to retrieve workspace data
   - Set the EnableDynamicIOInREST parameter of the EAI Object Manager to true.
     ```
     change param EnableDynamicIOInREST=true for comp EAIObjmgr_enu
     ```
   - In the Inbound REST API Access view, add a new record:
     - Name: Workspace
-    - Integration Object: leave it empty (the Base Workspace integration object can be added later if imported into Siebel for better performance)
+    - Integration Object: leave it empty (the Base Workspace integration object can be added later for better performance)
     - Grant Access: Y
+- __Default Connection__: sets the connection to which the extension defaults.
 
-You can edit any connection by selecting it from the Connection dropdown, then clicking on the __Edit Connection (pencil)__ button. Multiple connections can be provided, which is useful if you have access to different environments/clients/etc. When changing any setting from the GUI, the __Save Connection__ button has to be pressed to save the changes, except for the __Workspaces__ setting. The __Delete Connection__ button removes the connection after a confirmation dialog box.
+You can edit any connection by selecting it from the Connection dropdown, then clicking on the __Edit Connection__ button. Multiple connections can be provided, which is useful if you have access to different users/environments/clients/etc. After changing any setting from the GUI, the __Save Connection__ button has to be pressed to save the changes. The __Delete Connection__ button removes the connection after  confirmation.
 
-> If there is no valid certificate installed for a Siebel connection, the REST API calls result in the following error: Error using the Siebel REST API: self signed certificate in certificate chain. The recommended solution is to get and install a valid certificate for the given Siebel endpoint, other possibility is to set the following environment variable, __WARNING: THIS IS HIGHLY DISCOURAGED FOR SECURITY REASONS__:
+> If there is no valid certificate installed for a Siebel connection, the REST API calls result in the following error: Error using the Siebel REST API: self signed certificate in certificate chain. The recommended solution is to get and install a valid certificate for the given Siebel endpoint, other possibility is to set the NODE_TLS_REJECT_UNAUTHORIZED environment variable to 0, __WARNING: THIS IS HIGHLY DISCOURAGED FOR SECURITY REASONS__.
 
-```
-NODE_TLS_REJECT_UNAUTHORIZED = 0
-```
+# 3. User interface
 
-## 2.2. Settings
+The UI consists of two different panels, the uppermost is used for selecting the connection and workspace from where the data is shown/fetched, the type of the Siebel object to search for and a search bar:
 
-Settings can be opened with __Settings (cogwheel)__ button from the Datasource panel:
+![selectconnection](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/selectconnection.png)
 
-Currently there are seven settings for the extension, the first and third should be only modified from the New/Edit Connection panels, [see the section above](#21-configuration):
+This panel has four buttons in its title bar:
 
-![settings_1](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/settings_1.png)
+- __New Workspace__: prompts for a workspace name and creates a new workspace for the selected connection in the extension. The workspace name is validated to ensure it exists in Siebel. The MAIN workspace is available for all connections by default.
+- __Refresh__: synchronizes the workspaces with Siebel when the __Get Workspaces From The Siebel REST API__ setting is enabled, which is useful when new workspaces have been created, their status have changed or a connection error has occured.
+- __New Connection__: opens the New Connection GUI to create a new connection.
+- __Edit Connection__: opens the Edit Connection GUI to edit the selected connection, if there are no connections, it opens the New Connection GUI as well.
 
-- __Connections__: contains the connection data, do not modify this in the settings.json. When updating the extension from older (< 2.0.0) versions, the deprecated settings related to connection and workspace configurations are migrated here in suitable format.
-- __Default Connection__: name of the default connection, do not modify here, set using the __Default Connection__ checkbox on the Edit Connection GUI.
+The other panel displays a tree view of the root Siebel objects that contain server scripts or web templates: Business Service, Business Component, Applet, Application and Web Template. To retrieve Siebel server scripts or web templates, select a connection, a workspace, and an object type. Then, start typing the name of the desired object in the search field. Wildcard character `*` can be used and is automatically appended to the end of the search string. Matching results are displayed under the corresponding root object:
 
-The other settings customize the behavior of the extension. Changes in them are reflected immediately:
+![Get server scripts](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/getdata.gif "Get server scripts")
 
-![settings_2](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/settings_2.png)
+Description of the tree item icons and buttons:
 
-- __Default Script Fetching__: default method for fetching server scripts when clicking on a Siebel object:
-  - None - always ask: always asks how to fetch (default).
-  - Only method names: fetches only the script names of the Siebel object.
-  - All scripts: always downloads all scripts of the Siebel object. The behavior of already downloaded files depends on the __Default Action When File Exists__ setting.
-- __Local File Extension__: the default file extension for the downloaded server scripts, .js (default) or .ts. If you use explicit types in your eScript scripts, .ts is recommended, else errors are shown for using types in a .js file.
-- __Max Page Size__: number of records to fetch from the Siebel REST API. Cannot be greater than the value of the MaximumPageSize parameter of the component EAI Object Manager (default is 100, in Siebel and in the extension as well), otherwise Siebel responds with an error.
-- __Single File Auto Download__: if this setting is true (default is false), scripts and web templates are downloaded without asking for permission when clicking on them. The behavior when clicking on already downloaded files depends on the __Default Action When File Exists__.
-- __Default Action When File Exists__: the default action when selecting an already downloaded script or web template from the tree views:
-  - None - always ask: always asks what to do, if multiple scripts are downloaded, then it is asked for each existing file (default).
-  - Open file: opens the file from the disk, which can be refeshed manually with the pull button.
-  - Overwrite: pull the content from Siebel before opening it. __WARNING__: this overwrites files which are already downloaded!
+__Root objects__
 
-## 2.3. User interface
+Shows the objects present on disk (by default) or the results of a search when expanded.
 
-The UI consists of six different panels, the uppermost is used for selecting the connection and workspace from where the data is fetched, the type of the Siebel object and a search bar:
+![rootbuttons](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/rootbuttons.png)
 
-![selectds](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/selectds.png)
+Icons:
 
-This panel has three or four buttons in its title bar:
+- __White books__: the downloaded items are shown.
+- __Green plug__: the online data showing the result of a search is shown.
 
-- __Refresh Workspaces (refresh)__: only shown when the __Get Workspaces From The Siebel REST API__ is true, synchronizes the workspaces with Siebel, which is useful if new workspaces were created, their status changed or a connection error occured
-- __New Connection (+)__: opens the New Connection GUI to create a new connection.
-- __Edit Connection (pencil)__: opens the Edit Connection GUI to edit the selected connection, if there are no connections, it opens the New Connection GUI as well.
-- __Open Settings (cogwheel)__: opens the settings of the Siebel Script And Web Template Editor extension.
+Buttons:
 
-The other five panels display the list of Siebel objects (Business Services, Business Components, Applets, Applications and Web Templates) and for the first four, their respective server scripts, and they have __Collapse All__ button too, which collapses the opened scripts in the tree view. Individual panels can be hidden from the top __Views and More Actions menu__ (`...`) menu.
+- __New Business Service__: shown only in editable workspaces, creates a new business service, the extension prompts to search for a project name in Siebel, then after choosing one, the business service name can be entered, which is then created with a `Service_PreInvokeMethod` script. Other objects have to be created in Siebel (Web)Tools.
+- __Search In The Downloaded Files__: opens the Visual Studio Code search view, and sets the search folder to the given Siebel root object.
+- __Show Files On Disk__: shows and refreshes the items on disk.
 
-To get Siebel server scripts or web templates, select a connection, a workspace and an object type. Start typing the name of sought object into the search field, wildcard character `*` can be used (is appended automatically to the end of the search string). The matching results are shown in the corresponding panel:
+__Objects with scripts__
 
-![fullui](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/fullui.png)
+Shows the child items and compares them with Siebel for the given object when expanded.
 
-### 2.3.1. Getting server scripts from Siebel
+![objectbuttons](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/objectbuttons.png)
 
-Click on an object in the list in a panel, and if the __Default Script Fetching__ setting is `None - always ask`, a dialog box opens in the bottom right corner with three buttons, else one of its first two options happen instead:
+Icons:
 
-- __Yes__: gets and downloads all server scripts for the object (same as the `All scripts` option).
-- __Only method names__: gets only the method names (same as the `Only method names` option) as children of the object in the list, which can be downloaded individually by clicking on their names if the __Single File Auto Download__ setting is true, otherwise after a confirmation.
-- __No__: closes the dialog box.
+- __Green checkmark__: all child items are synchronized with Siebel (or the object has not been expanded).
+- __Red plus/minus__: there is at least one child item which differs from or has not been pushed to Siebel.
+- __Yellow cloud__: no child item has been downloaded.
 
-A checkmark is displayed in front of each object which has at least one method downloaded, and checkmarks in front of script names indicate which ones are already on disk. 
+Buttons:
 
-![getscripts](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/checkmark.png)
+- __Pull All__: downloads all server scripts for the object which are not present on disk.
+- __New Script__: shown only in editable workspaces, creates a new script, either a custom or one of the predefined scripts for the given object.
 
-Scripts are stored in the first VS Code workspace folder (only one should be open) as javascript or typescript files with `.js` or `.ts` extension depending on the __Local File Extension__ setting, in the following folder structure:
+__Scripts and web templates__
 
-```
-ConnectionName\WorkspaceName\ObjectType\ObjectName\MethodName.js
-```
+Clicking on an item will open it, if the item is not present on disk, then it is pulled from Siebel first.
 
-![getscripts](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/script.png)
+![itembuttons](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/itembuttons.png)
 
-Refer to the [folder structure chapter](#4-folder-structure) for complete folder layout reference.
+Icons:
 
-### 2.3.2. Getting web templates from Siebel
+- __Green checkmark__: the item is synchronized with Siebel.
+- __Red plus/minus__: the item differs from Siebel or was changed.
+- __Blue computer__: the item only exists on disk, not in Siebel.
+- __Yellow cloud__: the item is not yet downloaded.
 
-Click on a web template, and depending on the __Single File Auto Download__ setting, the web template gets downloaded instantly or after a confirmation. A checkmark is displayed in front of the web templates if they exist on disk. Web templates are stored in the first VS Code workspace folder (only one should be open) as html files with `.html` extension in the following folder structure:
+Buttons:
 
-```
-ConnectionName\WorkspaceName\webtemp\WebTemplateName.html
-```
+- __Revert__: after confirmation, the script/web template is pulled from Siebel and overwritten on the disk.
+- __Compare__: compares the script/web template with the one stored in Siebel in the same workspace, changes can be reverted line-by-line.
 
-![getwts](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/webtemp.png)
-
-Refer to the [folder structure chapter](#4-folder-structure) for complete folder layout reference.
-
-
-### 2.3.3. Pulling, pushing, comparing and searching in scripts/web templates
+# 4. Script and web template actions
 
 The following action buttons are shown in top right corner of the VS Code editor when eligible files are open:
 
-![pushpullbutton](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/pushpullcomparebutton.png)
+![filebuttons](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/filebuttons.png)
 
-- __Pull (downward pointing chevrons)__: after confirmation, pulls the current object from Siebel to overwrite the file. 
-- __Push (upward pointing chevrons)__: after confirmation, pushes the current object into Siebel to update it, and a success/error message is shown. If the file name differs from the contained function name, an error is thrown by the extension, only `(declarations)` is exempt from this check. New server scripts can be created by making new files in the appropriate folder with the same file name as the future function name, and having .js or .ts extension. Subsequently pushing them to Siebel create them as new server scripts of the Siebel parent object. This does not work for web templates, an error is thrown if they do not already exist in Siebel. Pushing is only allowed into workspaces created by the username specified in the connection; it is not permitted into the MAIN or integration workspaces (the button will be hidden in those cases).
-- __Compare (rectangle with the two-way arrow)__: compares the downloaded object with its versions in other Siebel workspaces. It shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one:
+- __Push to Siebel__: visible only for scripts in editable workspaces, after confirmation, pushes the currently active file to Siebel to update it. If the file name differs from the contained function name, an error message is shown by the extension, only `(declarations)` is exempt from this check. Pushing is only allowed into development workspaces created by the username specified in the connection; it is not permitted into the MAIN or integration workspaces (Siebel would throw an error).
+- __Push all scripts of the current parent object to Siebel__: visible only for scripts in editable workspaces, after confirmation, pushes all scripts of the current parent object to Siebel. If any file name (except `(declarations)`) does not match the name of the function it contains, an error is displayed and no script is pushed.
+- __New Script__: creates a new script for the current parent object, same as the __New Script__ button on the tree view.
+- __Search in the downloaded scripts of the parent object__: visible only for scripts, searches the downloaded scripts of the current parent object for the selected text or word in the Search view.
+- __Compare__: compares the downloaded object with its versions in other Siebel workspaces. It shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one line-by-line.
 
-![compare](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/compare.png)
+![Edit, compare and create new server scripts](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/refs/heads/main/features/editcomparecreate.gif "Edit, compare and create new server scripts")
 
-- __Pull missing and search in scripts (magnifying glass with the squiggly line)__: visible only for scripts, fetches all missing scripts for the current Siebel parent object, and searches in them for the selected text or word in the Search view.
-
-# 3. Autocompletion and semantic checking
+# 5. Autocompletion and semantic checking
 
 Files index.d.ts and jsconfig.json are created in the Siebel VS Code workspace folder if not present already. The index.d.ts contains type definitions and documentation for Siebel specific constants, objects and interfaces, so the Visual Studio Code has greatly improved autocompletion and semantic checking features. Errors are raised if problems are detected, e.g. using non-existing methods on a given Siebel object.
 
-For the best experience, ensure the following setting is set to true in the Visual Studio Code preferences:
-
-- JavaScript > Suggest > Complete Function Calls
-
 ![autocomplete](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/snippetgif.gif)
 
-# 4. Folder structure
+For the best experience, ensure the `JavaScript > Suggest: Complete Function Calls` is set to true in the Visual Studio Code settings.
 
-Folder structure for the scripts and web templates:
+Use JSDoc to get type inference for function parameters:
 
-```
-Visual Studio Code Workspace folder
-├── Connection Name
-│   ├── Workspace Name
-│   │   ├── service
-│   │   │   ├── Business Service Name
-│   │   │   │    ├── Service_PreInvokeMethod.ts
-│   │   │   │    └── CustomScript1.ts
-│   │   │   └── Other Business Service Name
-│   │   │        └── CustomScript2.js
-│   │   ├── buscomp
-│   │   │   └── Business Component Name
-│   │   │       ├── Buscomp_PreInvokeMethod.js
-│   │   │       └── CustomScript3.js
-│   │   ├── applet
-│   │   │   └──Applet Name
-│   │   │       ├── WebApplet_PreInvokeMethod.ts
-│   │   │       └── CustomScript4.ts
-│   │   ├── application
-│   │   │   └───Application Name
-│   │   │       └── CustomScript5.js
-│   │   └── webtemp
-│   │       └── Custom Web Template.html
-│   └── Other Workspace Name
-│       ...
-├── Other Connection Name
-│   └── Another Workspace Name
-│        ...
-├── compare
-│   ├── compare.js
-│   ├── compare.ts
-│   └── compare.html
-├── index.d.ts
-└── jsconfig.json
+```javascript
+/** 
+ * @param {BusComp} bcBusComp 
+ * @param {PropertySet} psIn 
+ * @param {string} sField
+*/
+function GetData(bcBusComp, psIn, sField) {
+  var sSearch = psIn.GetProperty("SearchSpec");
+  bcBusComp.ClearToQuery();
+  bcBusComp.SetSearchSpec(sField, sSearch);
+  bcBusComp.ExecuteQuery(ForwardOnly);
+}
 ```
