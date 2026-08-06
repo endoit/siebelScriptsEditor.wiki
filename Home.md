@@ -129,12 +129,18 @@ Icons:
 - __Green checkmark__: the item is synchronized with Siebel.
 - __Red plus/minus__: the item differs from Siebel or was changed.
 - __Blue computer__: the item only exists on disk, not in Siebel.
-- __Yellow cloud__: the item is not yet downloaded.
+- __Yellow cloud__: the item has not been downloaded yet.
 
 Buttons:
 
 - __Revert__: after confirmation, the script/web template is pulled from Siebel and overwritten on the disk.
 - __Compare__: compares the script/web template with the one stored in Siebel in the same workspace, changes can be reverted line-by-line.
+
+__Business Objects__
+
+The Business Object root shows business objects and their business components. You can download components and their fields for autocompletion: click the __Get Business Object Components__ button next to a business object to fetch the component names (fields are not included). To download the fields of a component, click the component name.
+
+![busobjecttreeview](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/busobjectreeview.png)
 
 # 4. Script and web template actions
 
@@ -146,7 +152,8 @@ The following action buttons are shown in top right corner of the VS Code editor
 - __Push all scripts of the current parent object to Siebel__: visible only for scripts in editable workspaces, after confirmation, pushes all scripts of the current parent object to Siebel. If any file name (except `(declarations)`) does not match the name of the function it contains, an error is displayed and no script is pushed.
 - __New Script__: creates a new script for the current parent object, same as the __New Script__ button on the tree view.
 - __Search in the downloaded scripts of the parent object__: visible only for scripts, searches the downloaded scripts of the current parent object for the selected text or word in the Search view.
-- __Compare__: compares the downloaded object with its versions in other Siebel workspaces. It shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one line-by-line.
+- __Compare with Siebel__: compares the downloaded object with its versions in other Siebel workspaces. It shows a workspace selection at the top of the screen, either all Siebel workspaces if __Get Workspaces From The Siebel REST API__ is enabled, or only the ones present in the connection. After choosing a workspace to compare the current file against, a difference editor is opened, with the object from the choosen Siebel workspace on the left side, and the current file on the right, changes can be reverted in the downloaded one line-by-line.
+- __Get business objects, components and fields__: parses business object and business component names from the text and shows a quick pick list. Selected business object components and component fields are downloaded for autocompletion.
 
 ![Edit, compare and create new server scripts](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/refs/heads/main/features/editcomparecreate.gif "Edit, compare and create new server scripts")
 
@@ -154,7 +161,7 @@ The following action buttons are shown in top right corner of the VS Code editor
 
 Files index.d.ts and jsconfig.json are created in the Siebel VS Code workspace folder if not present already. The index.d.ts contains type definitions and documentation for Siebel specific constants, objects and interfaces, so the Visual Studio Code has greatly improved autocompletion and semantic checking features. Errors are raised if problems are detected, e.g. using non-existing methods on a given Siebel object.
 
-![autocomplete](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/snippetgif.gif)
+![snippet](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/snippetgif.gif)
 
 For the best experience, ensure the `JavaScript > Suggest: Complete Function Calls` is set to true in the Visual Studio Code settings.
 
@@ -173,3 +180,6 @@ function GetData(bcBusComp, psIn, sField) {
   bcBusComp.ExecuteQuery(ForwardOnly);
 }
 ```
+The extension can get business objects, business object business components and business component fields for autocompletion (see the __Business Objects__ item in the tree view and the __Get business objects, components and fields__ button above). These are stored per connection, not per workspace, as TypeScript types, and the autocompletion will show them:
+
+![fieldautocomplete](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/fieldautocomplete.png)
