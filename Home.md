@@ -163,7 +163,7 @@ Files index.d.ts and jsconfig.json are created in the Siebel VS Code workspace f
 
 ![snippet](https://raw.githubusercontent.com/endoit/siebelScriptsEditor/main/features/snippetgif.gif)
 
-For the best experience, ensure the `JavaScript > Suggest: Complete Function Calls` is set to true in the Visual Studio Code settings.
+For the best experience, ensure the `JS/TS > Suggest: Complete Function Calls` is set to true in the Visual Studio Code settings.
 
 Use JSDoc to get type inference for function parameters:
 
