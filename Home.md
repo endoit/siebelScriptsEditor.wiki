@@ -40,7 +40,7 @@ Where:
 
 Use the __Test Connection__ button to test if the connection is working, an information message is shown if it is ok, or an error message if something is amiss. Then save with the __Save Connection__ button.
 
-- __Script File Extension__: the file extension for the downloaded server scripts, .js (default) or .ts. If you use explicit types in your eScript scripts, .ts is recommended, else errors are shown for using types in a .js file.
+- __Script File Extension__: the file extension for the downloaded server scripts, .js (default), .ts or .escript (used by the [Siebel eScript (ST) extension](https://github.com/TitanSystems-DE/TitanSystems.Siebel.VSCode.LanguageExtension)). If you use explicit types in your eScript scripts, .ts is recommended, else errors are shown for using types in a .js file. 
 - __Maximum Page Size__: number of records to fetch from the Siebel REST API. Cannot be greater than the value of the MaximumPageSize parameter of the component EAI Object Manager (default is 100, in Siebel and in the extension as well), otherwise Siebel will respond with an error.
 - __Get Workspaces From The Siebel REST API__: if this checkbox is set to true, the workspaces for the connection are fetched from the Siebel REST API, without manually adding workspaces with the __New Workspace__ button on the Datasource panel. Only workspaces belonging to the given username and having status either Created, Checkpointed or Edit-In-Progress are available. The extension tests if the connection is eligible, and unchecks the setting if not. There are two possiblities to use this option:
 
